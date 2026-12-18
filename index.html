@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인재 프로파일링 대시보드 · NCS 세분류 순위</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ncs/ncs.css">
+<script>window.NCS_MODE = true;</script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo"><span class="logo-mark">H</span><div><b>Hemily</b><small>Smart People Intelligence</small></div></div>
+  <nav>
+    <a href="#" class="active" data-ws="people">인재 프로파일링</a>
+    <a href="#" data-ws="basis">직무 기준 · 산정 근거</a>
+    <a href="#" data-ws="org">조직도 (현재 · 제안)</a>
+    <a href="#" data-ws="matrix">인원 × 직무 표</a>
+    <a href="#" data-ws="quad">성과 사분면</a>
+    <a href="#" data-ws="set">적합도 설정</a>
+    <a class="disabled">인재개발 홈</a>
+    <a class="disabled">조직 인재맵</a>
+  </nav>
+  <p class="motto">Discover the Person.<br>Develop the Potential.</p>
+</aside>
+
+<main>
+<div id="ws-people">
+  <header class="top">
+    <div>
+      <h1>인재 프로파일링 대시보드 <span class="badge demo">DEMO · 가상 데이터</span></h1>
+      <p class="sub">개인의 진단 결과를 통합해 강점과 성장 방향, 직무 적합도를 입체적으로 파악합니다.</p>
+    </div>
+    <div class="top-right"><button class="btn primary" id="openUpload">데이터 업로드</button><small id="dataStatus" class="status">데모 데이터</small></div>
+    <div class="search"><input id="search" placeholder="이름, 부서, 직무 검색" autocomplete="off"><ul id="searchList" class="search-list"></ul></div>
+  </header>
+
+  <div class="tabs main-tabs">
+    <button class="tab active" data-view="profile">개별 프로파일</button>
+    <button class="tab" data-view="compare">인재 비교 분석 <small>(최대 4명)</small></button>
+  </div>
+
+  <section id="view-profile"></section>
+  <section id="view-compare" hidden>
+    <div class="card placeholder">
+      <h3>인재 비교판</h3>
+      <p>다음 단계에서 구현합니다. 개별 프로파일의 데이터 구조가 그대로 사용되며, 최대 4명을 선택해 레이더·지표를 겹쳐 비교하게 됩니다.</p>
+    </div>
+  </section>
+</div>
+<section id="ws-ncs" hidden></section>
+<section id="ws-basis" hidden></section>
+<section id="ws-org" hidden></section>
+<section id="ws-matrix" hidden></section>
+<section id="ws-quad" hidden></section>
+<section id="ws-set" hidden></section>
+</main>
+<script src="ncs/ncs-data.js"></script>
+<script src="ncs/ncs27.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="overview.js"></script>
+<script src="compare.js"></script>
+<div id="uploadModal" class="modal" hidden><div class="modal-box"><div class="modal-head"><h3>데이터 업로드</h3><button id="upClose" class="x">×</button></div><div id="upBody"></div></div></div>
+<script src="upload.js"></script>
+<script src="ncs/ncs.js"></script>
+</body>
+</html>
